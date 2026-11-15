@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- open book -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M30,38c8,-3 16,-3 24,2v32c-8,-5 -16,-5 -24,-2z"/>
+    <path android:fillColor="#FFDCEFE9"
+        android:pathData="M78,38c-8,-3 -16,-3 -24,2v32c8,-5 16,-5 24,-2z"/>
+    <!-- orange badge with check -->
+    <path android:fillColor="#FFE0893A"
+        android:pathData="M72,62m-11,0a11,11 0,1 1,22 0a11,11 0,1 1,-22 0"/>
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineCap="round"
+        android:strokeLineJoin="round" android:fillColor="#00000000"
+        android:pathData="M67,62l3.5,3.5l6.5,-7"/>
+</vector>
