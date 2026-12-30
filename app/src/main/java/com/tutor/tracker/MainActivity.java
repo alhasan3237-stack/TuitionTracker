@@ -66,10 +66,10 @@ public class MainActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.parseColor("#F4F1EA"));
+        root.setBackgroundColor(Color.parseColor("#F6F4EF"));
 
         statusSpacer = new View(this);
-        statusSpacer.setBackgroundColor(Color.parseColor("#0F6B5C"));
+        statusSpacer.setBackgroundColor(Color.parseColor("#0D6A5A"));
         root.addView(statusSpacer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
         webView = new WebView(this);
@@ -105,7 +105,7 @@ public class MainActivity extends Activity {
         ws.setTextZoom(100);
         ws.setSupportZoom(false);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        webView.setBackgroundColor(Color.parseColor("#F4F1EA"));
+        webView.setBackgroundColor(Color.parseColor("#F6F4EF"));
         webView.addJavascriptInterface(new Bridge(), "Android");
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -287,6 +287,36 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openUrl(String url) {
             runOnUiThread(() -> openExternal(url));
+        }
+
+        @JavascriptInterface
+        public void setSystemBars(String statusHex, String navHex, boolean lightStatus, boolean lightNav) {
+            runOnUiThread(() -> {
+                try {
+                    statusSpacer.setBackgroundColor(Color.parseColor(statusHex));
+                    navSpacer.setBackgroundColor(Color.parseColor(navHex));
+                    Window w = getWindow();
+                    if (Build.VERSION.SDK_INT >= 30) {
+                        android.view.WindowInsetsController ctrl = w.getInsetsController();
+                        if (ctrl != null) {
+                            int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                    | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                            int val = (lightStatus ? android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS : 0)
+                                    | (lightNav ? android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS : 0);
+                            ctrl.setSystemBarsAppearance(val, mask);
+                        }
+                    } else if (Build.VERSION.SDK_INT >= 27) {
+                        View decor = w.getDecorView();
+                        int flags = decor.getSystemUiVisibility();
+                        if (lightStatus) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        else flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                        if (lightNav) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                        else flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                        decor.setSystemUiVisibility(flags);
+                    }
+                } catch (Exception ignored) {
+                }
+            });
         }
     }
 }
